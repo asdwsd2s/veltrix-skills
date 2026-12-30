@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="256" viewBox="0 0 1100 256">
+<title>390 pixel viewport. Fixed width causes 90 pixels of overflow. Fluid width removes it.</title>
+<rect width="1100" height="256" rx="16" fill="#141817"/>
+<g font-family="monospace" font-size="20" fill="white">
+<g transform="translate(40 0)">
+<text y="49" fill="#ff957a">01   FIXED  /  +90px</text>
+<rect y="83" width="390" height="103" rx="5" fill="#28302c" stroke="#85938c"/>
+<rect x="390" y="83" width="90" height="103" fill="#62342d"/><text x="411" y="141" fill="#ffc7b5">+90</text>
+<path d="M0 73v122M390 73v122" stroke="#bfc9c3" stroke-dasharray="4 4"/>
+<text x="20" y="129">main  /  480px</text>
+<path d="M20 157H460" stroke="#ff957a" stroke-width="6"/>
+<text y="226" fill="#aebcb4">390px viewport</text></g><g transform="translate(590 0)">
+<text y="49" fill="#c8ff56">02   FLUID  /  0px</text>
+<rect y="83" width="390" height="103" rx="5" fill="#28302c" stroke="#85938c"/>
+
+<path d="M0 73v122M390 73v122" stroke="#bfc9c3" stroke-dasharray="4 4"/>
+<text x="20" y="129">main  /  390px</text>
+<path d="M20 157H370" stroke="#c8ff56" stroke-width="6"/>
+<text y="226" fill="#aebcb4">390px viewport</text></g>
+</g></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="364" viewBox="0 0 1200 364">
+<title>Veltrix Skills | Ten frontend skills for Codex and OpenCode</title>
+<defs>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#474c48"/></pattern>
+<linearGradient id="ink" x2=".95" y2=".5"><stop stop-color="#f3ffa1"/><stop offset=".53" stop-color="#c2fc45"/><stop offset="1" stop-color="#88c619"/></linearGradient>
+<path id="v" d="M0 0h107l53 116L217 0h106L199 236h-85Z"/>
+</defs>
+<rect width="1200" height="364" fill="#101312" rx="18"/>
+<path fill="url(#grid)" d="M660 0h535v363H660z"/>
+<g transform="translate(795 38) skewX(-10)" stroke="#cdff57" fill="#101312" stroke-width="1.6">
+<use href="#v" x="54" y="72" stroke-opacity="0.25"/>
+<use href="#v" x="48" y="64" stroke-opacity="0.33"/>
+<use href="#v" x="42" y="56" stroke-opacity="0.41000000000000003"/>
+<use href="#v" x="36" y="48" stroke-opacity="0.49"/>
+<use href="#v" x="30" y="40" stroke-opacity="0.5700000000000001"/>
+<use href="#v" x="24" y="32" stroke-opacity="0.65"/>
+<use href="#v" x="18" y="24" stroke-opacity="0.73"/>
+<use href="#v" x="12" y="16" stroke-opacity="0.81"/>
+<use href="#v" x="6" y="8" stroke-opacity="0.89"/>
+<use href="#v" fill="url(#ink)"/>
+<path fill="#101312" stroke="none" d="M108 0h34l18 40 19-40h36l-55 113z"/>
+</g>
+<g font-family="monospace" font-size="18" fill="#c8ff56" letter-spacing="3"><text x="62" y="68">VELTRIX STUDIO   /   01</text><text x="62" y="312" fill="#dee4db">10 SKILLS  ·  CODEX + OPENCODE</text></g>
+<text x="55" y="207" font-family="Arial, sans-serif" font-weight="bold" font-size="110" letter-spacing="-7" fill="white">VELTRIX</text>
+<text x="510" y="207" font-family="Georgia,serif" font-style="italic" font-size="99" letter-spacing="-6" fill="#c8ff56">Skills</text>
+<path stroke="#50554e" d="M62 260h601"/>
+</svg>
