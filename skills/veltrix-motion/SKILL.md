@@ -20,3 +20,7 @@ Identify the trigger, starting state, visible subject, final state and interrupt
 ## Test interruptions
 
 Try open-close-open, resizing mid-transition, backgrounding the tab, navigating away and back, and reduced motion. Inspect a trace if available for layout on each frame and long tasks. State measured results separately from perceived smoothness. Report remaining device gaps.
+
+## Regression exercise
+
+Open the same panel three times in quick succession, then activate reduced motion halfway through. Verify the final state matches the last input and no invisible layer intercepts the next click.
