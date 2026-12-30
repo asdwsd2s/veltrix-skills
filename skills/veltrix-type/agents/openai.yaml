@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Typography"
+  short_description: "Tune type scales, line breaks and font fallbacks"
+  default_prompt: "Use $veltrix-type to fix heading wraps in both languages."
