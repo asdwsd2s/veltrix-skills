@@ -18,3 +18,7 @@ For a disclosure, use a button with expanded state and an associated panel. Veri
 ## Deliver
 
 Provide a minimal usage example and a stress case with long labels and two instances. Test keyboard, touch, disabled behavior, unmount and theme changes. Check public exports and existing consumers. Document required inputs, emitted events and any intentional breaking change.
+
+## Regression exercise
+
+Mount two instances with identical labels and different selected values. Update the first while the second has focus. Verify unique label targets and independent state after a rerender.
