@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Press — Edition 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#1a201c;font:16px Arial,sans-serif}
+main{width:520px;margin:auto;padding:24px}header,footer{display:flex;justify-content:space-between;align-items:center}
+header{border-bottom:2px solid;padding-bottom:16px;font:bold 17px monospace}
+figure{margin:22px 0;background:#df491f;position:relative;overflow:hidden;height:260px}
+figure:after{content:'02';position:absolute;bottom:-45px;right:0;font:bold 156px Arial;color:#fff2cd}
+i{display:block;position:absolute;border-radius:50%;width:280px;height:280px;left:-40px;top:-30px;background:repeating-radial-gradient(#181b19 0 10px,#df491f 11px 16px)}
+h1{font:normal 54px/1 Georgia;margin:16px 0;letter-spacing:-2px}
+button{background:#191d19;color:white;padding:15px 20px;border:none;font-weight:bold;cursor:pointer}
+nav{display:flex;overflow-x:auto;gap:8px;margin:20px 0}nav button{flex:none;border:1px solid #191d19;background:transparent;color:inherit}nav button[aria-pressed=true]{color:white;background:#191d19}
+footer{padding-top:18px;border-top:1px solid}
+@media (width < 520px){
+  main{width:100%;padding:clamp(16px,5vw,24px)}
+  header{font-size:clamp(14px,4vw,17px);flex-wrap:wrap;gap:8px}
+  figure{height:auto;aspect-ratio:472/260;container-type:inline-size}
+  figure:after{font-size:33cqw;bottom:-17.3%}
+  i{width:59.32%;height:auto;aspect-ratio:1;left:-8.47%;top:-11.54%;
+    background:repeating-radial-gradient(#181b19 0 2.12cqw,#df491f 2.33cqw 3.39cqw)}
+  h1{font-size:min(12vw,54px)}
+  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  nav button{padding-inline:8px}
+}
+</style>
+<main>
+<header>ORBIT PRESS <span>PRINTS / 02</span></header>
+<figure aria-label="Orange and black orbital print"><i></i></figure>
+<h1>Solar Rhythm</h1>
+<p>Archival pigment print on cotton paper.</p>
+<nav aria-label="Choose format"><button aria-pressed="true">A4 / 21 × 30</button><button aria-pressed="false">A3 / 30 × 42</button><button aria-pressed="false">A2 / 42 × 59</button><button aria-pressed="false">A1 / 59 × 84</button></nav>
+<footer><strong>$32</strong><button onclick="this.textContent='Added'">Add to bag ↗</button></footer>
+</main>
+<script>
+const choices = document.querySelectorAll('nav button')
+choices.forEach((el,index)=>el.onclick=()=>{
+  choices.forEach(b=>b.setAttribute('aria-pressed',String(b===el)))
+  document.querySelector('strong').textContent='$'+[32,45,64,92][index]
+  document.querySelector('footer button').textContent='Add to bag ↗'
+})
+</script>
+</html>
