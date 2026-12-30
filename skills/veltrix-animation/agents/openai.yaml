@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix GSAP Animation"
+  short_description: "Build a reversible GSAP scroll sequence"
+  default_prompt: "Use $veltrix-animation to build a reversible GSAP scroll sequence."
