@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Full Site Audit"
+  short_description: "Audit a website across routes and devices"
+  default_prompt: "Use $veltrix-full-audit to audit a website across routes and devices."
