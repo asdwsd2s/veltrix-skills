@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Hero Section"
+  short_description: "Rebuild the first screen around a live demo"
+  default_prompt: "Use $veltrix-hero to rebuild the first screen around a live demo."
