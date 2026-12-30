@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Redesign"
+  short_description: "Modernize a site while preserving user journeys"
+  default_prompt: "Use $veltrix-redesign to modernize a site while preserving user journeys."
