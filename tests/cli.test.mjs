@@ -5,6 +5,30 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
+import {route} from '../skills/veltrix-orchestrator/route.mjs'
+
+for(const [query,ids] of [
+  ['Исправь мобильное меню и анимацию GSAP',['mobile','animation','visual-qa']],
+  ['Build a 3D hero with Three.js',['hero','3d','visual-qa']],
+  ['Fix a backend date parser',[]],
+  ['Аудит сайта без правок',['full-audit']],
+  ['Review keyboard accessibility',['visual-qa','accessibility']],
+  ['Improve my website',['full-audit','visual-qa']],
+  ['Fix motion on mobile',['mobile','motion','visual-qa']]
+]) test(query,()=>{
+  const result=route(query)
+  assert.deepEqual(result.steps,ids.map(id=>'veltrix-'+id))
+  assert.deepEqual(result.missing,[])
+  if (/Review|без правок/.test(query)) assert.equal(result.mode,'review-only')
+})
+
+test('installed orchestrator reports missing siblings',t=>{
+  const {dir,dest}=project(t)
+  assert.equal(cli('install',dir,'veltrix-orchestrator','veltrix-mobile').status,0)
+  const output=spawnSync(process.execPath,[join(dest,'veltrix-orchestrator','route.mjs'),'mobile'],{encoding:'utf8'})
+  assert.deepEqual(JSON.parse(output.stdout).missing,['veltrix-visual-qa'])
+  assert.deepEqual(JSON.parse(cli('route','mobile').stdout),route('mobile'))
+})
 
 const root = fileURLToPath(new URL('../',import.meta.url))
 const catalog = readdirSync(join(root,'skills')).sort()
@@ -19,11 +43,11 @@ function project(t) {
 }
 
 test('every skill has a matching name, description, prompt and working local references',()=>{
-  assert.equal(catalog.length,10)
+  assert.equal(catalog.length,20)
   for(const name of catalog) {
     const folder=join(root,'skills',name)
     const doc=read(join(folder,'SKILL.md')).replaceAll('\r','')
-    assert.match(name,/^veltrix-[a-z]+(-[a-z]+)*$/)
+    assert.match(name,/^veltrix-[a-z0-9]+(-[a-z0-9]+)*$/)
     assert.ok(doc.startsWith('---\nname: '+name+'\ndescription: '))
     const desc=JSON.parse(doc.split('\n')[2].slice('description: '.length))
     assert.ok(desc.length>40 && desc.length<=1024)
