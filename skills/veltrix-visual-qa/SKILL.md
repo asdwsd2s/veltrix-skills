@@ -21,3 +21,7 @@ Lead with blockers, then impaired tasks, then cosmetic issues. For each include 
 Example finding — On /work at 390×844 after opening item 2, the close control starts at x=412. Keyboard dismissal works. Constrain the panel and retest with the longest title.
 
 If the browser is unavailable, label the result a source review. If edits were explicitly requested, fix the smallest shared cause and rerun failed paths plus one passing control.
+
+## Regression exercise
+
+For trusted local HTML, run the optional Veltrix inspect command from a directory containing Playwright. Compare document overflow with local scroll boundaries. Inspect blocked resource counts before treating the render as representative.
