@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Visual QA"
+  short_description: "Reproduce layout defects across screen sizes"
+  default_prompt: "Use $veltrix-visual-qa to audit the homepage without editing it."
