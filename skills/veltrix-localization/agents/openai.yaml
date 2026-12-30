@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Localization"
+  short_description: "Repair multilingual routes, content and state"
+  default_prompt: "Use $veltrix-localization to keep the selected project open when switching languages."
