@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Accessibility"
+  short_description: "Check focus, keyboard paths and accessible names"
+  default_prompt: "Use $veltrix-accessibility to audit keyboard access to the mobile menu."
