@@ -19,3 +19,7 @@ Default to read-only work. Inventory supplied routes and local router entries. T
 ## Prioritize
 
 Group findings by shared cause. Lead with blocked tasks, then degraded paths and polish. Give exact steps, evidence, impact, fix location and a retest for each. End with coverage totals and exclusions. If explicitly asked for fixes, preserve baseline evidence and rerun affected paths plus a passing control.
+
+## Regression exercise
+
+Cross-check one failing route and one passing sibling that share the same template. Record the first differing state before assigning the bug to a shared component. Include both in the retest.
