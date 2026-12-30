@@ -6,6 +6,52 @@ import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
 import {route} from '../skills/veltrix-orchestrator/route.mjs'
+import {design,scan,suggest} from '../studio.mjs'
+
+test('context only adds relevant dependencies and respects exclusions',t=>{
+  const {dir}=project(t)
+  writeFileSync(join(dir,'package.json'),JSON.stringify({dependencies:{gsap:'3',three:'1'}}))
+  assert.deepEqual(suggest('mobile motion',dir).steps,['veltrix-mobile','veltrix-animation','veltrix-visual-qa'])
+  assert.deepEqual(suggest('Fix a database query',dir).steps,[])
+  assert.deepEqual(suggest('motion without GSAP',dir).steps,['veltrix-motion','veltrix-visual-qa'])
+})
+test('design briefs have verifiable outcomes',()=>{
+  assert.equal(design().length,8)
+  for(const key of design()) assert.ok(design(key).verify.length>20)
+  assert.throws(()=>design('__proto__'))
+})
+test('scan ignores dependencies and detects explicit placeholder patterns',t=>{
+  const {dir}=project(t)
+  mkdirSync(join(dir,'node_modules'))
+  writeFileSync(join(dir,'node_modules','ignore.html'),'Lorem ipsum')
+  writeFileSync(join(dir,'page.html'),'<a href="#">Lorem ipsum</a>\\n<style>main{width:520px}</style>')
+  const report=scan(dir)
+  assert.equal(report.files,1)
+  assert.deepEqual(report.issues.map(i=>i.rule),['empty-link','generic-copy','fixed-width'])
+})
+for(const [agent,folder] of Object.entries({codex:'.agents',opencode:'.agents',claude:'.claude',cursor:'.cursor',gemini:'.gemini',windsurf:'.windsurf',copilot:'.github'})){
+  test('install and doctor for '+agent,t=>{
+    const {dir}=project(t)
+    const args=[dir,'--agent',agent]
+    assert.equal(cli('install',...args).status,0)
+    assert.equal(readdirSync(join(dir,folder,'skills')).length,20)
+    const doctor=cli('doctor',...args)
+    assert.equal(doctor.status,0,doctor.stderr)
+    assert.equal(JSON.parse(doctor.stdout).skills.length,20)
+    assert.equal(cli('update',...args).status,0)
+  })
+}
+test('update leaves user edits intact and respects a selective install',t=>{
+  const {dir,dest}=project(t)
+  const skill='veltrix-mobile'
+  assert.equal(cli('install',dir,skill).status,0)
+  const file=join(dest,skill,'SKILL.md')
+  writeFileSync(file,'local changes')
+  assert.equal(cli('update',dir).status,1)
+  assert.equal(read(file),'local changes')
+  assert.deepEqual(readdirSync(dest),[skill])
+  assert.equal(JSON.parse(cli('doctor',dir,skill).stdout).skills[0].status,'modified')
+})
 
 for(const [query,ids] of [
   ['Исправь мобильное меню и анимацию GSAP',['mobile','animation','visual-qa']],
