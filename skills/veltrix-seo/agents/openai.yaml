@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Technical SEO"
+  short_description: "Audit a website for indexing and metadata issues"
+  default_prompt: "Use $veltrix-seo to audit a website for indexing and metadata issues."
