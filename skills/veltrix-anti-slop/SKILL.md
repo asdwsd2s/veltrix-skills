@@ -20,3 +20,7 @@ For each suspect section record its job, evidence and next action. Compare neigh
 Example — A studio promises “unique experiences” three times. If its gallery contains a working booking demo, promote one real flow with a caption and a direct preview. Keep the other projects browsable.
 
 For critique, return up to three high-impact proposals with reasons. For implementation, work within the existing stack and change the strongest candidate first. Verify the same primary action, mobile reading order and surviving brand cues. Describe what became clearer using concrete before/after evidence.
+
+## Regression exercise
+
+Run the optional Veltrix scan command on a trusted local source folder. For each hit quote the exact decision it obstructs or dismiss it. Repeated product cards may be the right choice.
