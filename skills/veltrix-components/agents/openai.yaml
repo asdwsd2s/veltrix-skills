@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix UI Components"
+  short_description: "Build a reusable, keyboard-friendly component"
+  default_prompt: "Use $veltrix-components to build a reusable, keyboard-friendly component."
