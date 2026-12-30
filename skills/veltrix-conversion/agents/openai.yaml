@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Conversion UX"
+  short_description: "Reduce friction in a contact or booking form"
+  default_prompt: "Use $veltrix-conversion to reduce friction in a contact or booking form."
