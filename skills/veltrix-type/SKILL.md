@@ -17,3 +17,7 @@ Collect the longest real heading, a typical paragraph, dense labels and a number
 4. For fallback shifts, compare line boxes using real copy. Match fallback metrics only from measurements. Load used weights and subsets, and check that preload requests match the actual font URL and CORS mode.
 
 For Kazakh samples include Ә Ғ Қ Ң Ө Ұ Ү Һ І and lowercase variants. Verify punctuation, currency and uppercase. Check labels at 320px, desktop and 200% zoom. Report the failing text, role-level changes and any remaining fallback fonts.
+
+## Regression exercise
+
+Compare screenshots using the actual project font and a forced fallback at the same widths. Record the first failing line, its computed line-height and container height before changing the scale.
