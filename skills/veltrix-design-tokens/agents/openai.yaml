@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Design Tokens"
+  short_description: "Consolidate styles into role-based design tokens"
+  default_prompt: "Use $veltrix-design-tokens to unify button styles while preserving existing states."
