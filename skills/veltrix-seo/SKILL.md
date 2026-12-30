@@ -19,3 +19,7 @@ Use the supplied site or project routes. Select a homepage, detail page, alterna
 ## Return a route matrix
 
 For each defect include the route, observed response or tag, intended value, template responsible and verification step. After authorized edits rebuild and inspect emitted HTML. Separate observed indexing directives from actual search-engine indexing or ranking, which require independent evidence.
+
+## Regression exercise
+
+Inspect the first and last page of a paginated collection with scripts disabled. Check whether the final product can still be reached through links. Record a missing path independently from canonical issues.
