@@ -18,3 +18,7 @@ For each concept specify opening copy, first action, visual hierarchy, transitio
 ## Select
 
 Compare all candidates using the same criteria of clarity, evidence, distinctiveness, accessibility and implementation cost. Recommend one with the main tradeoff. For an ideas-only request stop there. If implementation is requested, build the chosen path first and test whether the promised action works without motion.
+
+## Regression exercise
+
+Remove the most expensive asset from each concept. Show the fallback’s first interaction. If two alternatives now share the same structure and action, replace one with a different discovery path.
