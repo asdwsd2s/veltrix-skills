@@ -18,3 +18,7 @@ For example, changing a gallery grid into an index must preserve direct project 
 ## Regressions
 
 Replay the original journeys with real translations and a mocked submit handler. Check no duplicate tracking events, heading order, visible focus and narrow widths. Report deliberate visual changes separately from behavioral differences. Identify the smallest reversible change for each unresolved issue.
+
+## Regression exercise
+
+Open a bookmarked deep link with filters in the baseline and revised builds. Compare selected content ID, anchor position and browser Back behavior. Preserve history semantics when replacing the layout.
