@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix 3D Scenes"
+  short_description: "Build an interactive Three.js product view"
+  default_prompt: "Use $veltrix-3d to build an interactive Three.js product view."
