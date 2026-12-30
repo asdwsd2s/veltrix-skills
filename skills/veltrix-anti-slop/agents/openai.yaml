@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Anti-Slop"
+  short_description: "Replace generic sections with specific content"
+  default_prompt: "Use $veltrix-anti-slop to find three interchangeable sections and redesign the weakest."
