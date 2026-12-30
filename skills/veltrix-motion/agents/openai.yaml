@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Motion Design"
+  short_description: "Animate state changes with reduced-motion support"
+  default_prompt: "Use $veltrix-motion to improve how the gallery opens and closes."
