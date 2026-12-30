@@ -18,3 +18,7 @@ Measure after fonts and media settle. Recompute function-based bounds on refresh
 ## Exercise edge cases
 
 Reload mid-page, scroll backward, interrupt a toggle, rotate the phone and revisit the route twice. Count triggers before and after navigation. Check pinned spacing, keyboard access and layout shifts. Report trace measurements only where captured.
+
+## Regression exercise
+
+Seek to 40% of a pinned sequence, resize across the mobile breakpoint twice and navigate back. Compare trigger count and the next section’s top offset against a clean load.
