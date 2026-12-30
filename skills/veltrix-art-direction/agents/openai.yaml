@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Art Direction"
+  short_description: "Design a landing page around real brand evidence"
+  default_prompt: "Use $veltrix-art-direction to design the homepage around our strongest work sample."
