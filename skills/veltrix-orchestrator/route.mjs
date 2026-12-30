@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url'
 const rules = [
   ['full-audit', /full audit|site audit|website audit|audit the site|аудит сайта|комплексн.{0,12}аудит/],
   ['creative', /concept|ideat|концепц|идеи для сайта/],
-  ['anti-slop', /generic design|template feel|ai.slop|шаблонн/],
+  ['anti-slop', /generic design|template feel|ai.?slop|anti.?slop|нейрослоп|ии.?слоп|слоп|robotic (copy|writing)|канцелярит|шаблонный текст|шаблонн/],
   ['art-direction', /art direction|landing page|лендинг|арт.дирек/],
   ['redesign', /redesign|редизайн|обнови дизайн/],
   ['design-tokens', /design tokens?|дизайн.систем|токены дизайна/],

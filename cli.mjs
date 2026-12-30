@@ -1,7 +1,9 @@
 #!/usr/bin/env node
+import {render} from './report.mjs'
 import {mkdtempSync,renameSync,rmdirSync} from 'node:fs'
 import {dirname} from 'node:path'
 import {createHash} from 'node:crypto'
+import {report as formatReport} from './skills/veltrix-anti-slop/editorial.mjs'
 import {design,inspect,scan,suggest} from './studio.mjs'
 const pkg=JSON.parse(readFileSync(new URL('./package.json',import.meta.url),'utf8'))
 import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
@@ -10,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 
 const source = fileURLToPath(new URL('./skills/', import.meta.url))
 const catalog = readdirSync(source).filter(n => /^veltrix-[a-z0-9-]+$/.test(n)).sort()
-const usage = 'veltrix-skills list | check | design [niche] | scan <dir> | inspect <page> | route <task> [--project dir] | install|doctor|update <project> [skill ...] [--agent name] [--dry-run]'
+const usage = 'veltrix-skills list | check | design [niche] | scan <path> [--report | --html output.html] | inspect <page> [--html output.html] (HTML accepts --lang ru|en) | route <task> [--project dir] | install|doctor|update <project> [skill ...] [--agent name] [--dry-run]'
 const stat = path => lstatSync(path, { throwIfNoEntry: false })
 
 function directory(path) {
@@ -55,6 +57,7 @@ function option(args, name) {
   args.splice(i,2)
   return value
 }
+const recognized=(name,hash)=>[pkg.veltrixPrevious[name],pkg.veltrixOlder[name],pkg.veltrixV4?.[name],pkg.veltrixV5?.[name]].includes(hash)
 async function run([cmd,...args]) {
   if(!cmd||cmd==='--help') return console.log(usage)
   if(cmd==='--version') return console.log(pkg.version)
@@ -85,9 +88,22 @@ async function run([cmd,...args]) {
     if(!args.join(' ').trim()) throw Error(usage)
     return json(suggest(args.join(' '),dir))
   }
-  if(cmd==='scan') return json(scan(args[0]||'.'))
+  if(cmd==='scan'||cmd==='inspect') {
+    const output=option(args,'--html')
+    const lang=option(args,'--lang')
+    const markdown=args.includes('--report')
+    const params=args.filter(s=>s!=='--report')
+    if(params.length>1||params[0]?.startsWith('-')||markdown&&(output||cmd==='inspect')||
+        lang&&(!output||!['ru','en'].includes(lang)))throw Error(usage)
+    if(output&&(!/\.html?$/i.test(output)||stat(output)))throw Error('Choose a new .html filename. Existing files are protected.')
+    const data=cmd==='scan'?scan(params[0]||'.'):await inspect(params[0])
+    if(output){
+      writeFileSync(output,render(data,lang||'ru',pkg.version),{flag:'wx'})
+      return console.log('Saved '+output)
+    }
+    return markdown?console.log(formatReport(data)):json(data)
+  }
   if(cmd==='design') return json(design(args[0]))
-  if(cmd==='inspect') return json(await inspect(args[0]))
   const agent=option(args,'--agent')||'codex'
   if(!Object.hasOwn(targets,agent)) throw Error('Unknown agent. Choose '+Object.keys(targets).join(', '))
   const dry=args.includes('--dry-run')
@@ -109,7 +125,7 @@ async function run([cmd,...args]) {
     let status='missing'
     if(directory(path)) {
       const current=digest(files(path))
-      status=current===digest(entries)?'current':pkg.veltrixPrevious[name]===current?'outdated':'modified'
+      status=current===digest(entries)?'current':recognized(name,current)?'outdated':'modified'
     }
     report.push({name,status})
     if(cmd==='doctor')continue
@@ -136,7 +152,7 @@ async function run([cmd,...args]) {
       }
       const backup=join(temp,'original')
       if(updating) {
-        if(digest(files(path))!==pkg.veltrixPrevious[name])throw Error('Changed during update '+path)
+        if(!recognized(name,digest(files(path))))throw Error('Changed during update '+path)
         renameSync(path,backup)
       } else if(stat(path)) throw Error('Destination appeared during install '+path)
       try { renameSync(staged,path) }
