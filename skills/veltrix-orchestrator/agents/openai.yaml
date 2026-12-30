@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Orchestrator"
+  short_description: "Plan a multi-step frontend improvement"
+  default_prompt: "Use $veltrix-orchestrator to plan a multi-step frontend improvement."
