@@ -18,3 +18,7 @@ Inspect the loading trace before prioritizing media. Keep the heading readable d
 ## Check
 
 Test at 320×568 and 1440×900, with images unavailable, keyboard focus and reduced motion. Follow the primary action up to a safe destination. Report what is visible on first paint and whether layout changes as media loads.
+
+## Regression exercise
+
+Test a cached image with delayed fonts and then cached fonts with delayed imagery. Identify which element shifts the first action. Reserve the correct box before changing its visual size.
