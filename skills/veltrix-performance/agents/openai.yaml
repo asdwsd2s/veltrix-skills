@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Performance"
+  short_description: "Trace slow loading and input delays to their source"
+  default_prompt: "Use $veltrix-performance to find what delays the first visible project."
