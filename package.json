@@ -1,8 +1,8 @@
 {
   "name": "veltrix-skills",
-  "version": "0.2.0",
-  "private": true,
-  "description": "Twenty project-local skills for frontend design and testing in Codex and OpenCode",
+  "version": "0.3.0",
+  "private": false,
+  "description": "20 frontend skills, a bilingual workflow planner and mobile layout checks for seven coding assistants",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -11,5 +11,49 @@
     "test": "node --test tests/cli.test.mjs",
     "test:browser": "node tests/browser.cjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "bin": {
+    "veltrix-skills": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "studio.mjs",
+    "skills",
+    "README.ru.md",
+    "examples"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asdwsd2s/veltrix-skills.git"
+  },
+  "keywords": [
+    "agent-skills",
+    "codex",
+    "opencode",
+    "frontend",
+    "playwright",
+    "claude-code"
+  ],
+  "veltrixPrevious": {
+    "veltrix-3d": "0cbcabc30322db78473ccc5516b9ee7de39ed453ff0854defe484643cf91c875",
+    "veltrix-accessibility": "48cb44ef2e5987debb48c7f7f23fc2a63113381f25f48d499b03fd50f1a44e6b",
+    "veltrix-animation": "86acd3e19d6f71bf40be6abbfdf5a4ebc62a59634f38f655de7d8092362f4721",
+    "veltrix-anti-slop": "31ea371541bd9dca9376acf2df6d95b87ff7197958d93d8d2cc5201e6ddb0139",
+    "veltrix-art-direction": "1da9f743dc93857b6716ba84ee156701c80546ebc0d4ca15b5558d7e3ca5c03f",
+    "veltrix-components": "245bc40b821d835b4a4386a81cf3803ee94d6be17a9a2c217161d8b7a37a0ad8",
+    "veltrix-conversion": "8622c616b9eab1a6c6e6720352eac2a96d7a1ce568ea8f81e8c6535336e9361f",
+    "veltrix-creative": "b5790fa8bdb475e72ab64398fdf1d2d574a46dc30c4f0a4037fabc81261e4244",
+    "veltrix-design-tokens": "a4ed565f84ba317cc0ccdec9ece2038db207c1aa4bbff4b9152414368bcdf6f7",
+    "veltrix-full-audit": "2fe94386265cb464a9fc4329ac53c034240e8cdec416c1a7fb9dfc12a28fa6dd",
+    "veltrix-hero": "c260151e45ab7918640dc2457834f3d8c3eb602ed1d0eb87746d6a7fa053e1cf",
+    "veltrix-localization": "1c319e67a832d5748ea6a04df3b0e4ab855ce1eb78270dc80914a691cef89a37",
+    "veltrix-mobile": "2e0c6725175fb7b063666a1609014266114f52de6a060c319d0adfce4989b3a4",
+    "veltrix-motion": "5bb0b01031847b7514354c6a71819c828f1e849d884e18874fb53112bed61b79",
+    "veltrix-orchestrator": "7c0e92baffaeebd2fafbcf0743c78634db04907307b706a338e3e9186ba72118",
+    "veltrix-performance": "1bca74b1d8b35cb0a2b96760001ce108913cb9551c087bf464eb9236f83fff9a",
+    "veltrix-redesign": "1d5cd89c62d7d0cff512853a1048d2a77d493f4e247609ef9b9eb9fa86aa4c36",
+    "veltrix-seo": "ff1cc3a3ee46e034f29c56d0da4cd687c164c77bd15b927322b7dce3f2d09543",
+    "veltrix-type": "fde48d04ef1fd8124ee7be3bcbf581958600f319e6a9be81dc6cc6db54c7cc64",
+    "veltrix-visual-qa": "e37eed5c335ec8e2c1b08648f2cc6bfe539b98f0063f7796e6de1b0878972efe"
+  }
 }

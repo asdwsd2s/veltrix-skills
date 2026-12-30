@@ -1,10 +1,56 @@
-![Veltrix Skills — 20 frontend workflows for Codex and OpenCode](docs/cover.svg)
+![Veltrix Skills — 20 frontend workflows for seven agent targets](docs/cover.svg)
 
 <p align="center"><a href="README.md">English</a> &nbsp; / &nbsp; <a href="README.ru.md">Русский</a> &nbsp; · &nbsp; <a href="examples/portfolio.md">Demo</a> &nbsp; · &nbsp; <a href="LICENSE">MIT</a> &nbsp; · &nbsp; Node.js 20+</p>
 
-# VELTRIX Skills · Быстрый старт
+[![Checks](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml/badge.svg)](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml) [![Release](https://img.shields.io/badge/release-0.3.0-c8ff56?style=flat-square)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-20%2B-202821?style=flat-square)](package.json) [![License](https://img.shields.io/badge/license-MIT-202821?style=flat-square)](LICENSE)
 
-Двадцать навыков для работы с сайтами в Codex и OpenCode. Установщик копирует инструкции в выбранный проект. Сам сайт при установке не меняется.
+# VELTRIX Skills 0.3
+
+20 навыков для фронтенда, подбор по задаче и инструменты проверки сайта. [Сравнение двух решений](examples/benchmark.md) · [История версий](CHANGELOG.md)
+
+![Мобильная витрина до и после исправления](docs/mobile.gif)
+
+## Установка через npm
+
+В папке сайта с Node.js 20+ запусти команду. Она загружает архив версии с GitHub напрямую.
+
+```sh
+npx --yes --package=https://github.com/asdwsd2s/veltrix-skills/archive/refs/tags/v0.3.0.tar.gz veltrix-skills install .
+```
+
+Для предварительной проверки добавь в конец команды `--dry-run`. Для другого агента укажи, например, `--agent claude`. Проверена раскладка файлов для всех семи вариантов. В Codex и OpenCode дополнительно проверено обнаружение навыков.
+
+| Agent | --agent | Folder |
+| --- | --- | --- |
+| Codex | codex | .agents/skills |
+| OpenCode | opencode | .agents/skills |
+| Claude Code | claude | .claude/skills |
+| Cursor | cursor | .cursor/skills |
+| Gemini CLI | gemini | .gemini/skills |
+| Windsurf | windsurf | .windsurf/skills |
+| GitHub Copilot | copilot | .github/skills |
+
+## Команды из папки коллекции
+
+```sh
+node cli.mjs check
+node cli.mjs design shop
+node cli.mjs scan examples/store.html
+node cli.mjs inspect examples/guided.html
+node cli.mjs route "Improve mobile motion" --project ../my-site
+node cli.mjs doctor ../my-site
+node cli.mjs update ../my-site --dry-run
+node cli.mjs update ../my-site
+```
+
+- **design** предлагает восемь отраслевых сценариев. Для списка запусти без аргументов.
+- **scan** находит возможные проблемы в исходниках. Каждую подсказку нужно проверить вручную.
+- **inspect** запускает Chromium для доверенной локальной страницы на четырёх ширинах. Нужны Playwright и Chromium. Внешние ресурсы могут не загрузиться.
+- **route** учитывает ключевые слова и зависимости из package.json.
+- **check** сверяет версию с последним релизом GitHub и предлагает команду обновления.
+- **doctor** сверяет установленные файлы с текущим пакетом. При частичной установке перечисли имена выбранных навыков.
+- **update** обновляет знакомые копии v0.2 без локальных правок. Резервные копии сохраняются в .veltrix-stage-* в папке проекта. Перенеси их за пределы проекта перед коммитом. Фоновых обновлений нет.
+
 
 ## Как подключить
 
@@ -34,9 +80,9 @@ node cli.mjs install "../my-site" veltrix-visual-qa veltrix-mobile
 
 На [тестовой странице](tests/fixture.html) блок шириной 480 пикселей выходит за экран телефона на 90 пикселей. Навык `veltrix-visual-qa` помогает найти причину. С помощью `veltrix-mobile` можно применить к блоку `main` готовый класс `.fluid`. Теперь вбок прокручивается только список категорий.
 
-## Подбор навыков · v0.2
+## Подбор навыков
 
-Из папки коллекции запусти подбор по ключевым словам. Команда покажет порядок работы без изменения сайта. Чтобы добавить новые навыки к версии 0.1, повтори установку.
+Из папки коллекции запусти подбор по ключевым словам. Команда покажет порядок работы без изменения сайта. Для перехода с версии 0.2 используй update.
 
 ```sh
 node cli.mjs route "Исправь мобильное меню и анимацию GSAP"

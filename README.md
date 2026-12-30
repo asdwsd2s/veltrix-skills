@@ -1,14 +1,71 @@
-![Veltrix Skills — 20 frontend workflows for Codex and OpenCode](docs/cover.svg)
+![Veltrix Skills — 20 frontend workflows for seven agent targets](docs/cover.svg)
 
 <p align="center"><a href="README.md">English</a> &nbsp; / &nbsp; <a href="README.ru.md">Русский</a> &nbsp; · &nbsp; <a href="examples/portfolio.md">Demo</a> &nbsp; · &nbsp; <a href="LICENSE">MIT</a> &nbsp; · &nbsp; Node.js 20+</p>
 
-## Give your coding agent a frontend checklist it can run
+[![Checks](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml/badge.svg)](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml) [![Release](https://img.shields.io/badge/release-0.3.0-c8ff56?style=flat-square)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-20%2B-202821?style=flat-square)](package.json) [![License](https://img.shields.io/badge/license-MIT-202821?style=flat-square)](LICENSE)
 
-Find the element that breaks a phone layout, test a gallery with the keyboard, or replace generic landing page copy with evidence from your project. Each skill pairs a focused brief with a way to check the result.
+## Twenty frontend skills. Seven agent targets.
 
-**[Browse all 20 skills](#pick-a-workflow)** · [Run a local exercise](examples/portfolio.md) · [Contribute](CONTRIBUTING.md)
+Give a coding agent a specific task, then check the result. Veltrix includes installable instructions, an offline workflow planner, a source scanner and an optional browser inspector.
 
-## Install
+**[Skill catalog](#pick-a-workflow) · [Reproduce the comparison](examples/benchmark.md) · [Release notes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)**
+
+![At 390px the page overflows by 130px before repair and fits afterwards](docs/mobile.gif)
+
+In our [storefront experiment](examples/benchmark.md), both agents fixed the overflow. The default agent chose two rows. The agent using the mobile skill kept a single scrollable picker. Open both versions to compare the tradeoff.
+
+## Install with npm
+
+Run in your website project with Node.js 20+ and npm. The command downloads the tagged GitHub archive directly. It does not depend on a registry listing.
+
+```sh
+npx --yes --package=https://github.com/asdwsd2s/veltrix-skills/archive/refs/tags/v0.3.0.tar.gz veltrix-skills install .
+```
+
+Append `--dry-run` to preview or `--agent claude` to target Claude Code. For ongoing commands, use the same prefix and replace `install .` with `doctor .` or `update .`. To check a newer release, change the tag to the desired version.
+
+| Agent | --agent | Folder |
+| --- | --- | --- |
+| Codex | codex | .agents/skills |
+| OpenCode | opencode | .agents/skills |
+| Claude Code | claude | .claude/skills |
+| Cursor | cursor | .cursor/skills |
+| Gemini CLI | gemini | .gemini/skills |
+| Windsurf | windsurf | .windsurf/skills |
+| GitHub Copilot | copilot | .github/skills |
+
+All seven directory layouts have installer tests. We also checked discovery in Codex and OpenCode. The other five targets still need live agent trials. Use one target per project where possible to avoid duplicate discovery.
+
+## Developer commands
+
+From a checkout of this repository, try these commands.
+
+```sh
+node cli.mjs check
+node cli.mjs design shop
+node cli.mjs scan examples/store.html
+node cli.mjs inspect examples/guided.html
+node cli.mjs route "Improve mobile motion" --project ../my-site
+node cli.mjs doctor ../my-site
+node cli.mjs update ../my-site --dry-run
+node cli.mjs update ../my-site
+```
+
+| Tool | Behavior |
+| --- | --- |
+| Design briefs | Run design without arguments to list eight industries. Each brief gives a user question, layout choice and test. |
+| Source scanner | Flags placeholder links and copy, fixed widths, repeated gradients and cards. Includes file and line hints. Review candidates manually. It cannot tell who wrote a page. |
+| Visual inspector | Use trusted local HTML or loopback pages only. Launches Chromium at 320, 390, 768 and 1440px. Reports geometry, button and image hints, blocked requests and script errors. External resources may be absent. |
+| Planner | Uses English and Russian keywords plus dependency hints from the selected package.json. Does not execute project code or apply edits. |
+| Check | Contacts GitHub for the latest stable release and prints an update preview command when available. |
+| Doctor | Compares selected skills with this package. Missing, modified or outdated copies return exit code 1. Pass the skill names for partial installations. |
+| Update | Upgrades installed, recognized v0.2 files only. Keeps previous copies in project-local .veltrix-stage-* folders. Move backups outside the repository before committing. No background downloads or scheduled changes. |
+
+Install Playwright locally for browser commands with `npm install -D playwright` and `npx playwright install chromium`. Use a trusted test project. The inspector loads scripts on the selected page. Its request filters are not a sandbox.
+
+## Install from source
+
+
 
 Use Node.js 20+ in the root of this collection. Replace `../my-site` with an **existing** project directory. The installer runs offline and needs no package installation.
 
@@ -41,9 +98,9 @@ In the [sample portfolio](tests/fixture.html), a 480px container pushes the enti
 
 [Reproduce the measurements at five widths →](examples/portfolio.md)
 
-## Choose a workflow · v0.2
+## Offline routing
 
-The offline helper suggests steps from keywords. It never edits your site. Run it from the collection folder. For existing installations rerun install to add missing skills.
+The offline helper suggests steps from keywords. It never edits your site. Run it from the collection folder. Use update for existing skills.
 
 ```sh
 node cli.mjs route "Fix mobile navigation and GSAP transitions"
