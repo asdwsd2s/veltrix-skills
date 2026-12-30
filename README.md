@@ -2,24 +2,20 @@
 
 <p align="center"><a href="README.md">English</a> &nbsp; / &nbsp; <a href="README.ru.md">Русский</a> &nbsp; · &nbsp; <a href="examples/portfolio.md">Demo</a> &nbsp; · &nbsp; <a href="LICENSE">MIT</a> &nbsp; · &nbsp; Node.js 20+</p>
 
-[![Checks](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml/badge.svg)](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml) [![Release](https://img.shields.io/badge/release-0.3.0-c8ff56?style=flat-square)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-20%2B-202821?style=flat-square)](package.json) [![License](https://img.shields.io/badge/license-MIT-202821?style=flat-square)](LICENSE)
+[![Checks](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml/badge.svg)](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml) [![Release](https://img.shields.io/badge/release-0.6.0-c8ff56?style=flat-square)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-20%2B-202821?style=flat-square)](package.json) [![License](https://img.shields.io/badge/license-MIT-202821?style=flat-square)](LICENSE)
 
-## Twenty frontend skills. Seven agent targets.
+# VELTRIX Skills 0.6
 
-Give a coding agent a specific task, then check the result. Veltrix includes installable instructions, an offline workflow planner, a source scanner and an optional browser inspector.
+Twenty frontend skills for seven agent targets. Review generic copy, check layouts and see the evidence in a local HTML report. Veltrix includes installable instructions, an offline workflow planner, a source scanner and an optional browser inspector.
 
 **[Skill catalog](#pick-a-workflow) · [Reproduce the comparison](examples/benchmark.md) · [Release notes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)**
-
-![At 390px the page overflows by 130px before repair and fits afterwards](docs/mobile.gif)
-
-In our [storefront experiment](examples/benchmark.md), both agents fixed the overflow. The default agent chose two rows. The agent using the mobile skill kept a single scrollable picker. Open both versions to compare the tradeoff.
 
 ## Install with npm
 
 Run in your website project with Node.js 20+ and npm. The command downloads the tagged GitHub archive directly. It does not depend on a registry listing.
 
 ```sh
-npx --yes --package=https://github.com/asdwsd2s/veltrix-skills/archive/refs/tags/v0.3.0.tar.gz veltrix-skills install .
+npx --yes --package=https://github.com/asdwsd2s/veltrix-skills/archive/refs/tags/v0.6.0.tar.gz veltrix-skills install .
 ```
 
 Append `--dry-run` to preview or `--agent claude` to target Claude Code. For ongoing commands, use the same prefix and replace `install .` with `doctor .` or `update .`. To check a newer release, change the tag to the desired version.
@@ -35,6 +31,28 @@ Append `--dry-run` to preview or `--agent claude` to target Claude Code. For ong
 | GitHub Copilot | copilot | .github/skills |
 
 All seven directory layouts have installer tests. We also checked discovery in Codex and OpenCode. The other five targets still need live agent trials. Use one target per project where possible to avoid duplicate discovery.
+
+## Try Anti-Slop
+
+From a checkout, generate a searchable, printable review of the [sample page](examples/review.html). Open the resulting HTML directly in your browser. Search by file, selector or phrase and filter by category.
+
+```sh
+node cli.mjs scan examples/review.html --html audit.html --lang en
+node cli.mjs scan ../my-site --report
+node cli.mjs inspect examples/review.html --html browser.html --lang en
+```
+
+The first command returns six candidates. The sample headline combines a generic introduction with a promise to take a business to the next level. Name the service instead. Check the customer count against company records. No rule determines authorship or verifies a factual claim.
+
+**Formats.** JSON by default, Russian Markdown with `--report`, standalone HTML in Russian or English with `--html`. Choose a new filename. Reports include project excerpts. Review them before sharing.
+
+**Coverage.** The scanner reads up to 500 files, 1 MB each and 20 MB total. HTML shows the first 500 candidates. Use JSON for the full list. Browser inspection requires Playwright and Chromium. Matching findings share a row across widths. Check skipped paint, keyboard paths, menus and error states separately.
+
+[Method and references](skills/veltrix-anti-slop/sources.md) · [Copy review](skills/veltrix-anti-slop/copy.md)
+
+![At 390px the page overflows by 130px before repair and fits afterwards](https://raw.githubusercontent.com/asdwsd2s/veltrix-skills/v0.6.0/docs/mobile.gif)
+
+In our [storefront experiment](examples/benchmark.md), both agents fixed the overflow. The default agent chose two rows. The agent using the mobile skill kept a single scrollable picker. Open both versions to compare the tradeoff.
 
 ## Developer commands
 
@@ -59,13 +77,11 @@ node cli.mjs update ../my-site
 | Planner | Uses English and Russian keywords plus dependency hints from the selected package.json. Does not execute project code or apply edits. |
 | Check | Contacts GitHub for the latest stable release and prints an update preview command when available. |
 | Doctor | Compares selected skills with this package. Missing, modified or outdated copies return exit code 1. Pass the skill names for partial installations. |
-| Update | Upgrades installed, recognized v0.2 files only. Keeps previous copies in project-local .veltrix-stage-* folders. Move backups outside the repository before committing. No background downloads or scheduled changes. |
+| Update | Upgrades installed, recognized copies from 0.2–0.5. Keeps previous copies in project-local .veltrix-stage-* folders. Move backups outside the repository before committing. No background downloads or scheduled changes. |
 
 Install Playwright locally for browser commands with `npm install -D playwright` and `npx playwright install chromium`. Use a trusted test project. The inspector loads scripts on the selected page. Its request filters are not a sandbox.
 
 ## Install from source
-
-
 
 Use Node.js 20+ in the root of this collection. Replace `../my-site` with an **existing** project directory. The installer runs offline and needs no package installation.
 
@@ -143,7 +159,6 @@ node cli.mjs route "Fix mobile navigation and GSAP transitions"
 Run `npm test` for the offline catalog and installer checks. The optional `npm run test:browser` requires Playwright and a Chromium browser in the development environment. Set `CHROME_PATH` to use a local Chrome executable. The test opens only [a local fixture](tests/fixture.html).
 
 In the v0.1 Windows smoke test, Codex CLI 0.170.0 and OpenCode 1.19.6 and 2.3.2 listed all ten project skills. On a cold OpenCode 2.3.2 server, the initial list was empty until initialization finished. Discovery does not guarantee that a model will select the right workflow. Check that separately with [the trial prompts](examples/portfolio.md).
-
 
 ## License
 

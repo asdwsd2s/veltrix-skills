@@ -2,20 +2,18 @@
 
 <p align="center"><a href="README.md">English</a> &nbsp; / &nbsp; <a href="README.ru.md">Русский</a> &nbsp; · &nbsp; <a href="examples/portfolio.md">Demo</a> &nbsp; · &nbsp; <a href="LICENSE">MIT</a> &nbsp; · &nbsp; Node.js 20+</p>
 
-[![Checks](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml/badge.svg)](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml) [![Release](https://img.shields.io/badge/release-0.3.0-c8ff56?style=flat-square)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-20%2B-202821?style=flat-square)](package.json) [![License](https://img.shields.io/badge/license-MIT-202821?style=flat-square)](LICENSE)
+[![Checks](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml/badge.svg)](https://github.com/asdwsd2s/veltrix-skills/actions/workflows/test.yml) [![Release](https://img.shields.io/badge/release-0.6.0-c8ff56?style=flat-square)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-20%2B-202821?style=flat-square)](package.json) [![License](https://img.shields.io/badge/license-MIT-202821?style=flat-square)](LICENSE)
 
-# VELTRIX Skills 0.3
+# VELTRIX Skills 0.6
 
-20 навыков для фронтенда, подбор по задаче и инструменты проверки сайта. [Сравнение двух решений](examples/benchmark.md) · [История версий](CHANGELOG.md)
-
-![Мобильная витрина до и после исправления](docs/mobile.gif)
+20 навыков для семи ассистентов. Проверяй тексты и дизайн, находи ошибки вёрстки и открывай результаты в локальном HTML-отчёте. [Сравнение двух решений](examples/benchmark.md) · [История версий](CHANGELOG.md)
 
 ## Установка через npm
 
 В папке сайта с Node.js 20+ запусти команду. Она загружает архив версии с GitHub напрямую.
 
 ```sh
-npx --yes --package=https://github.com/asdwsd2s/veltrix-skills/archive/refs/tags/v0.3.0.tar.gz veltrix-skills install .
+npx --yes --package=https://github.com/asdwsd2s/veltrix-skills/archive/refs/tags/v0.6.0.tar.gz veltrix-skills install .
 ```
 
 Для предварительной проверки добавь в конец команды `--dry-run`. Для другого агента укажи, например, `--agent claude`. Проверена раскладка файлов для всех семи вариантов. В Codex и OpenCode дополнительно проверено обнаружение навыков.
@@ -29,6 +27,26 @@ npx --yes --package=https://github.com/asdwsd2s/veltrix-skills/archive/refs/tags
 | Gemini CLI | gemini | .gemini/skills |
 | Windsurf | windsurf | .windsurf/skills |
 | GitHub Copilot | copilot | .github/skills |
+
+## Проверка на нейрослоп
+
+Из папки коллекции создай интерактивный отчёт по [учебной странице](examples/review.html). Открой файл в браузере. Поиск работает по тексту, пути и названию правила. Для сохранения в PDF выбери «Печать».
+
+```sh
+node cli.mjs scan examples/review.html --html audit.html
+node cli.mjs scan ../my-site --report
+node cli.mjs inspect examples/review.html --html browser.html
+```
+
+Первая команда покажет шесть замечаний. Например, в заголовке сочетаются вводное клише и обещание «нового уровня». Замени их описанием конкретной услуги. Фразу «Нам доверяют тысячи довольных клиентов» проверь по данным компании. Сканер не устанавливает авторство и не проверяет факты за тебя.
+
+**Форматы.** Без флагов получишь JSON. Флаг `--report` выводит Markdown на русском. Для HTML на английском добавь `--lang en`. Нужен новый файл. Отчёт содержит выдержки из проекта, проверь их перед отправкой.
+
+**Границы проверки.** До 500 файлов, 1 МБ на файл и 20 МБ суммарно. HTML показывает первые 500 замечаний. Для просмотра остальных используй JSON. Браузерная проверка требует Playwright и Chromium, объединяет совпадения по ширинам и отмечает пропуски. Она проверяет начальное состояние страницы. Перепроверь меню, ошибки, клавиатуру и сложные фоны вручную.
+
+[Методика и источники](skills/veltrix-anti-slop/sources.md) · [Как проверять текст](skills/veltrix-anti-slop/copy.md)
+
+![Мобильная витрина до и после исправления](https://raw.githubusercontent.com/asdwsd2s/veltrix-skills/v0.6.0/docs/mobile.gif)
 
 ## Команды из папки коллекции
 
@@ -45,12 +63,11 @@ node cli.mjs update ../my-site
 
 - **design** предлагает восемь отраслевых сценариев. Для списка запусти без аргументов.
 - **scan** находит возможные проблемы в исходниках. Каждую подсказку нужно проверить вручную.
-- **inspect** запускает Chromium для доверенной локальной страницы на четырёх ширинах. Нужны Playwright и Chromium. Внешние ресурсы могут не загрузиться.
+- **inspect** запускает Chromium для доверенной локальной страницы на четырёх ширинах. В папке коллекции выполни `npm install -D playwright` и `npx playwright install chromium`. Скрипты страницы выполняются в браузере. Внешние ресурсы могут не загрузиться.
 - **route** учитывает ключевые слова и зависимости из package.json.
 - **check** сверяет версию с последним релизом GitHub и предлагает команду обновления.
 - **doctor** сверяет установленные файлы с текущим пакетом. При частичной установке перечисли имена выбранных навыков.
-- **update** обновляет знакомые копии v0.2 без локальных правок. Резервные копии сохраняются в .veltrix-stage-* в папке проекта. Перенеси их за пределы проекта перед коммитом. Фоновых обновлений нет.
-
+- **update** обновляет знакомые копии 0.2–0.5 без локальных правок. Резервные копии сохраняются в .veltrix-stage-* в папке проекта. Перенеси их за пределы проекта перед коммитом. Фоновых обновлений нет.
 
 ## Как подключить
 
@@ -64,7 +81,7 @@ node cli.mjs install "../my-site" --dry-run
 node cli.mjs install "../my-site"
 ```
 
-Вторая команда только показывает будущие изменения. Третья устанавливает всю коллекцию. Если нужны только проверка и мобильная версия, замени третью команду следующей.
+Флаг `--dry-run` показывает будущие изменения. Последняя команда устанавливает всю коллекцию. Для выборочной установки замени её следующей командой.
 
 ```powershell
 node cli.mjs install "../my-site" veltrix-visual-qa veltrix-mobile
@@ -82,7 +99,7 @@ node cli.mjs install "../my-site" veltrix-visual-qa veltrix-mobile
 
 ## Подбор навыков
 
-Из папки коллекции запусти подбор по ключевым словам. Команда покажет порядок работы без изменения сайта. Для перехода с версии 0.2 используй update.
+Из папки коллекции запусти подбор по ключевым словам. Команда покажет порядок работы без изменения сайта. Для перехода с предыдущих версий используй update.
 
 ```sh
 node cli.mjs route "Исправь мобильное меню и анимацию GSAP"

@@ -1,3 +1,5 @@
+import {inspectInterface} from './skills/veltrix-anti-slop/interface.mjs'
+import {audit,visualProbe} from './skills/veltrix-anti-slop/audit.mjs'
 import {readFileSync, readdirSync, lstatSync, realpathSync} from 'node:fs'
 import {join,relative,extname} from 'node:path'
 import {createRequire} from 'node:module'
@@ -54,7 +56,7 @@ const checks=[
 
 export function scan(target) {
   const root=realpathSync(target)
-  const issues=[]
+  const issues=[], findings=[]
   let files=0, skipped=0, bytes=0
   function visit(path) {
     const info=lstatSync(path)
@@ -65,19 +67,25 @@ export function scan(target) {
       }
       return
     }
-    if(!info.isFile()||!['.html','.css','.scss','.jsx','.tsx','.vue','.svelte','.astro'].includes(extname(path)))return
+    if(!info.isFile()||!['.html','.css','.scss','.jsx','.tsx','.vue','.svelte','.astro','.md','.mdx','.txt','.text','.js','.ts','.cjs','.mjs'].includes(extname(path).toLowerCase()))return
     if(info.size>1_000_000||files>=500||bytes+info.size>20_000_000){skipped++;return}
     files++
     bytes+=info.size
     const input=readFileSync(path,'utf8')
+    if(input.startsWith('<!doctype html><!-- veltrix:review -->')){files--;bytes-=info.size;return}
+    const ext=extname(path).toLowerCase()
+    for(const item of audit(input,ext)){
+      findings.push({...item,file:relative(root,path)||path.split(/[\\/]/).pop(),id:findings.length+1})
+    }
+    if(['.md','.txt','.text','.js','.ts','.cjs','.mjs'].includes(ext))return
     for(const [rule,re,advice,min=1] of checks) {
       let count=0,first
       for(const m of input.matchAll(re)){count++;first??=m.index}
-      if(count>=min) issues.push({file:relative(root,path)||'.',line:input.slice(0,first).split('\n').length,rule,count,advice})
+      if(count>=min) issues.push({file:relative(root,path)||path.split(/[\\/]/).pop(),line:input.slice(0,first).split('\n').length,rule,count,advice})
     }
   }
   visit(root)
-  return {files,skipped,issues}
+  return {files,skipped,issues,findings}
 }
 
 export async function inspect(target) {
@@ -91,6 +99,7 @@ export async function inspect(target) {
   const probe=readFileSync(new URL('./skills/veltrix-visual-qa/scripts/layout-probe.js',import.meta.url),'utf8')
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined})
   const results=[]
+  const analyzed=new Map()
   try {
     for(const width of [320,390,768,1440]) {
       const page=await browser.newPage({viewport:{width,height:844},serviceWorkers:'block',reducedMotion:'reduce'})
@@ -111,7 +120,28 @@ export async function inspect(target) {
         missingAlt:document.querySelectorAll('img:not([alt])').length,
         emptyButtons:[...document.querySelectorAll('button')].filter(b=>!b.innerText.trim()&&!b.hasAttribute('aria-label')&&!b.hasAttribute('aria-labelledby')&&!b.querySelector('img[alt]')).length
       }))
-      results.push({...layout,...semantics,blocked,errors})
+      const visual=await page.evaluate(visualProbe)
+      const regions=await page.evaluate(()=>{
+        const selector='header,main,section,article,footer'
+        const groups=new Map()
+        const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+        for(let n=walker.nextNode();n;n=walker.nextNode()){
+          const el=n.parentElement
+          if(!n.data.trim()||el.closest('pre,code,blockquote,script,style')||!el.getClientRects().length||getComputedStyle(el).visibility!=='visible'||el.checkVisibility?.({opacityProperty:true})===false)continue
+          const key=el.closest('p,li,'+selector)||document.body
+          if(!groups.has(key))groups.set(key,[])
+          groups.get(key).push(n.data.trim())
+        }
+        const nodes=new Map([...document.querySelectorAll("p,li,"+selector)].map((el,i)=>[el,i]))
+        return [...groups].map(([el,parts])=>({element:el.localName,index:nodes.get(el)??-1,text:parts.join('\n')}))
+      })
+      const copy=regions.flatMap(({element,index,text})=>{
+        if(!analyzed.has(text))analyzed.set(text,audit(text))
+        return analyzed.get(text).map(f=>({...f,element,index}))
+      })
+        .map((f,i)=>({...f,id:i+1}))
+      const checks=await page.evaluate(inspectInterface)
+      results.push({checks,visual,copy,...layout,...semantics,blocked,errors})
       await page.close()
     }
   } finally {await browser.close()}
