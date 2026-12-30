@@ -17,3 +17,7 @@ Use the existing production build locally when available. Record route, viewport
 - For portfolios, count active video decoders and frame callbacks with one preview visible, then after closing all previews. Defer inactive media and pause off-screen loops. Recheck first play, posters, reduced motion and data-saving behavior.
 
 Choose one change with a measurable hypothesis. Retest the same journey, including a visual comparison. Report baseline, change, result and tradeoffs. Keep field metrics separate from local traces. If measurement is unavailable, deliver ranked hypotheses and the exact observations needed to confirm them.
+
+## Regression exercise
+
+In a fresh browser profile repeat a single interaction three times per build. Sort elapsed times and record the middle value with browser, mode and input. Investigate the slowest run separately before claiming an improvement.
