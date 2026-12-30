@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const source = fileURLToPath(new URL('./skills/', import.meta.url))
 const catalog = readdirSync(source).filter(n => /^veltrix-[a-z0-9-]+$/.test(n)).sort()
-const usage = 'node cli.mjs list | install <existing-project> [skill ...] [--dry-run]'
+const usage = 'node cli.mjs list | route "<task>" | install <existing-project> [skill ...] [--dry-run]'
 const stat = path => lstatSync(path, { throwIfNoEntry: false })
 
 function directory(path) {
@@ -40,6 +40,10 @@ function run([cmd, ...args]) {
       console.log(name + ' — ' + JSON.parse(doc.match(/^description: (.+)$/m)[1]))
     }
     return
+  }
+  if (cmd === 'route' && args.join(' ').trim()) {
+    return import('./skills/veltrix-orchestrator/route.mjs').then(({route}) =>
+      console.log(JSON.stringify(route(args.join(' ')), null, 2)))
   }
   const dry = args.includes('--dry-run')
   const [target, ...names] = args.filter(arg => arg !== '--dry-run')
@@ -83,5 +87,5 @@ function run([cmd, ...args]) {
   }
 }
 
-try { run(process.argv.slice(2)) }
+try { await run(process.argv.slice(2)) }
 catch (err) { console.error(err.message); process.exitCode = 1 }

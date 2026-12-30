@@ -1,10 +1,10 @@
-![Veltrix Skills — 10 frontend workflows for Codex and OpenCode](docs/cover.svg)
+![Veltrix Skills — 20 frontend workflows for Codex and OpenCode](docs/cover.svg)
 
 <p align="center"><a href="README.md">English</a> &nbsp; / &nbsp; <a href="README.ru.md">Русский</a> &nbsp; · &nbsp; <a href="examples/portfolio.md">Demo</a> &nbsp; · &nbsp; <a href="LICENSE">MIT</a> &nbsp; · &nbsp; Node.js 20+</p>
 
 # VELTRIX Skills · Быстрый старт
 
-Десять навыков для работы с сайтами в Codex и OpenCode. Установщик копирует инструкции в выбранный проект. Сам сайт при установке не меняется.
+Двадцать навыков для работы с сайтами в Codex и OpenCode. Установщик копирует инструкции в выбранный проект. Сам сайт при установке не меняется.
 
 ## Как подключить
 
@@ -34,10 +34,28 @@ node cli.mjs install "../my-site" veltrix-visual-qa veltrix-mobile
 
 На [тестовой странице](tests/fixture.html) блок шириной 480 пикселей выходит за экран телефона на 90 пикселей. Навык `veltrix-visual-qa` помогает найти причину. С помощью `veltrix-mobile` можно применить к блоку `main` готовый класс `.fluid`. Теперь вбок прокручивается только список категорий.
 
+## Подбор навыков · v0.2
+
+Из папки коллекции запусти подбор по ключевым словам. Команда покажет порядок работы без изменения сайта. Чтобы добавить новые навыки к версии 0.1, повтори установку.
+
+```sh
+node cli.mjs route "Исправь мобильное меню и анимацию GSAP"
+```
+
 ## Какой навык выбрать
 
 | Задача | Навык |
 | --- | --- |
+| Собери интерактивную 3D-сцену товара. | `veltrix-3d` |
+| Переделай первый экран вокруг демо. | `veltrix-hero` |
+| Обнови дизайн, сохранив пути пользователей. | `veltrix-redesign` |
+| Проверь индексацию и метаданные страниц. | `veltrix-seo` |
+| Упрости путь от кнопки до заявки. | `veltrix-conversion` |
+| Собери обратимую сцену GSAP со скроллом. | `veltrix-animation` |
+| Создай переиспользуемый компонент интерфейса. | `veltrix-components` |
+| Предложи три разные концепции сайта. | `veltrix-creative` |
+| Проведи комплексный аудит сайта. | `veltrix-full-audit` |
+| Подбери навыки для комплексной задачи. | `veltrix-orchestrator` |
 | Придумать композицию лендинга на основе реального контента | veltrix-art-direction |
 | Найти и переделать шаблонные секции | veltrix-anti-slop |
 | Починить меню, жесты и превью на телефоне | veltrix-mobile |
