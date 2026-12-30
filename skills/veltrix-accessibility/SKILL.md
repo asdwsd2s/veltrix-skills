@@ -18,3 +18,7 @@ Pick the requested interaction. Start from a fresh page with the pointer idle. T
 - Check focus visibility against each background, including sticky headers, forced colors and zoom. Measure actual foreground/background color pairs. Check text over images at the weakest crop.
 
 For an audit, provide steps, affected users, evidence and retest criteria. For requested changes, prefer native elements, preserve callbacks and repeat the journey. Distinguish keyboard, automated, accessibility-tree and real screen-reader checks. Never infer full conformance from a partial run.
+
+## Regression exercise
+
+Tab into an open dialog, remove the originating item in test data, then dismiss. Record which surviving control receives focus. Check its visible outline at 200% zoom.
