@@ -19,3 +19,7 @@ Map the active locale from URL, router, saved preference and fallback configurat
 For a RU/KZ portfolio, open the second filtered project in Russian, switch to Kazakh, reload the deep link, switch back, close and verify the same project list. Check both a missing translation and a slow locale load using fixtures. Confirm that late responses cannot revert the latest choice.
 
 Report each failing route or key, state lost, fix and tested locale pair. Avoid claiming translation quality from matching key counts alone.
+
+## Regression exercise
+
+Simulate a slow initial locale request, switch twice and resolve the oldest response last. Verify the final URL, document language and selected project agree after reload.
