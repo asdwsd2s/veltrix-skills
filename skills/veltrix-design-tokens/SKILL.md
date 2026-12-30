@@ -17,3 +17,7 @@ Read theme sources, generated files, utility configuration and representative co
 4. Compare the first migrated family at two widths in every supported theme. Capture intentional changes separately from regression checks. Expand only within the requested scope.
 
 Test nested theme overrides, missing optional values, contrast of paired roles and state changes. Search for old names before removing aliases. Deliver a compact mapping of old value, new role, consumers and exceptions, plus before/after evidence. For a planning request, stop at the proposed mapping.
+
+## Regression exercise
+
+Place the component in a dark panel within a light page and then reverse the nesting. Compare computed text, border and focus values. Trace unexpected inheritance to the token scope.
