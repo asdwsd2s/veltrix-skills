@@ -19,3 +19,7 @@ Choose one desktop journey and map each action to its touch equivalent. Record t
 ## Verify
 
 Open project B, close it, open C, rotate, close again and return to B. Verify correct media, no ghost audio, visible focus and the original list position. Test failure with a blocked frame or absent poster. Report the broken step, the change, widths tested and any device-only checks still open.
+
+## Regression exercise
+
+At 320px select the last item in a horizontal picker. Confirm the page itself stays at scrollX zero while the picker can still move. Check the updated price, action visibility and keyboard focus at 200% text size.
