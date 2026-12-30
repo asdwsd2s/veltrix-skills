@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Mobile UX"
+  short_description: "Fix phone layouts, touch flows and demo previews"
+  default_prompt: "Use $veltrix-mobile to make the portfolio preview usable with one hand."
