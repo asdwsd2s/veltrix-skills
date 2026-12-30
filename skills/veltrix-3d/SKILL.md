@@ -18,3 +18,7 @@ Choose one gesture per axis. Preserve vertical page scrolling on phones. Provide
 ## Prove recovery
 
 Test a missing model, viewport rotation, tab switching and two mount/unmount cycles. Cancel frames and listeners. Dispose owned geometry, materials and textures without destroying shared cache entries. Report tested devices, asset bytes and any unmeasured frame cost.
+
+## Regression exercise
+
+Disable WebGL before loading the viewer. Navigate to the product details using only the fallback. After restoring support, verify exactly one canvas and no second animation loop.
