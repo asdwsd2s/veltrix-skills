@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veltrix Creative Concepts"
+  short_description: "Explore three distinct website concepts"
+  default_prompt: "Use $veltrix-creative to explore three distinct website concepts."
