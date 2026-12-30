@@ -18,3 +18,7 @@ Test an empty form, malformed input, slow response, network failure followed by 
 ## Measure honestly
 
 Describe the proposed change as a hypothesis. Define the denominator, completion event and guardrail such as error rate. Check that a mocked successful response records one completion without field contents. Report observed behavior separately from any unverified uplift.
+
+## Regression exercise
+
+Simulate a rejected request followed by a double-click on retry. Verify one successful mock request, one completion event and retained non-sensitive inputs. Never infer revenue from this check.
