@@ -20,3 +20,7 @@ For each phase carry forward the route, locale, viewport, failing step and evide
 ## Verify
 
 Replay the original journey and one previously working control. Report selected skills, changed files, evidence and unresolved checks. If only a plan was requested return the proposed order without editing.
+
+## Regression exercise
+
+From a collection checkout, try node cli.mjs route "Improve mobile motion" --project ./site. Inspect stack hints before accepting them. If GSAP is present but excluded by the user, keep the existing CSS path. Report untested siblings.
