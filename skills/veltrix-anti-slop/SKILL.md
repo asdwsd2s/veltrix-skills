@@ -1,26 +1,30 @@
 ---
 name: veltrix-anti-slop
-description: "Critique and improve generic AI-generated website designs when users describe a template feel, identical cards, empty claims or repetitive landing page sections. Preserve useful patterns and the existing brand."
+description: "Find and prevent generic AI slop in web design, dashboards, marketing copy, articles, UI labels and code comments. Use for нейрослоп, ИИ-слоп, шаблонный дизайн or robotic writing. Skip unrelated backend logic and raw data."
 ---
 
-# Anti-Slop
+# Audit usefulness and identity
 
-## Perform a substitution test
+Read [evidence and limits](sources.md) for ambiguous findings. With the full CLI use `scan ./src --report` for Markdown and `inspect ./index.html` for rendered checks. For a standalone review append `--html review.html` to scan or inspect, using a new filename. Add `--lang en` for English. Review checks.findings and checks.skipped per viewport. Record untested states separately. Never claim WCAG compliance from this sample.
 
-Read the brief and inspect a wide and narrow view. Write down the visitor's decision, what the business actually offers and which facts or assets are available. Temporarily imagine swapping the name with a business in a different industry. Flag sections that would still say exactly as much. Do not infer authorship from style.
+For each candidate cite a line or selector, explain the lost information or blocked action, and give a minimal before/after in the original language. Keep one counterexample where the same technique works if available. Separate unsupported claims from verified errors. For a phrase like “Выведите бизнес на новый уровень”, identify what the next screen actually lets the reader do before rewriting. If evidence is missing, ask for the product detail. Preserve intentional repetition, dialect and author rhythm.
 
-## Find the costly repetition
+Choose **during** for new work and **after** for existing material. Respond in the user's language. Judge quality and purpose. Never infer authorship or report an AI probability.
 
-For each suspect section record its job, evidence and next action. Compare neighboring sections. If two answer the same question, merge them or give one a different job. Keep repetition where users compare equivalent choices, such as plans or search results.
+Start with a one-line design read naming audience, decision, distinctive material and ENERGY / RHYTHM / MOTION from 1 (restrained) to 3 (expressive). For missing direction mark “draft without direction” and start at 1/1/1. Ask before sourcing new media. For text only, identify reader, voice and concrete takeaway.
 
-- For unsupported claims, substitute a verifiable detail from the project. Request missing facts only if essential. Never invent testimonials, client logos, results or pricing.
-- For identical feature grids, expose a working example, process step or project detail relevant to that question. Keep existing links and tracking contracts.
-- For visual noise, remove one competing accent and compare action visibility. Preserve branded gradients, radii and animation when they carry meaning. Avoid style bans and arbitrary originality scores.
+## During
 
-Example — A studio promises “unique experiences” three times. If its gallery contains a working booking demo, promote one real flow with a caption and a direct preview. Keep the other projects browsable.
+Build the composition around real proof. Set one focal point per view, group using space, choose one recognizable motif. Start with 2–3 core colors, one accent and radii tied to role. Explain deviations in a sentence. Avoid default brand imitations. Preserve distinctive details. Give every effect a job in hierarchy, readability, feedback or identity. Test removing it. If nothing useful changes, simplify.
 
-For critique, return up to three high-impact proposals with reasons. For implementation, work within the existing stack and change the strongest candidate first. Verify the same primary action, mobile reading order and surviving brand cues. Describe what became clearer using concrete before/after evidence.
+## After
 
-## Regression exercise
+1. Inspect actual content and a rendered wide and narrow view when available. Read [review passes](review.md). Use [copy patterns](copy.md) for prose and microcopy.
+2. Optionally run `node audit.mjs <absolute-file>` from this skill folder. In a full checkout use `node cli.mjs scan <path>` or `node cli.mjs inspect <trusted-local-page>`. Review signals with surrounding content. File and DOM scans can miss dynamic content or combine unrelated styles. Never equate a clean report with a pass.
+3. Swap the brand name mentally. What would still distinguish this product? Compare neighboring sections and pages. Flag high-volume variations that repeat the same promise without adding information. Look for high production polish hiding absent utility. Also flag sterile sameness when removing decoration erased identity.
+4. Require converging evidence for stylistic findings. Independently report broken behavior, factual checks and accessibility failures. Preserve intentional patterns and list dismissed candidates with reasons.
+5. Return numbered findings with file or selector, excerpt or observation, visitor impact, evidence, proposed change and retest. Distinguish observed defects, hypotheses and facts needing verification. Wait for approval by number before editing existing work. Change only approved items.
 
-Run the optional Veltrix scan command on a trusted local source folder. For each hit quote the exact decision it obstructs or dismiss it. Repeated product cards may be the right choice.
+## Delivery
+
+For each scoped control × theme × breakpoint record PASS, FAIL or UNTESTED with actual evidence. Include keyboard, touch, empty/loading/error/success and reduced motion where relevant. For text check factual support, specificity, voice and clear next action. Mark irrelevant checks N/A. A targeted fix needs its affected paths and one unaffected control. Never claim a live test, measured speedup or verified source without evidence.
