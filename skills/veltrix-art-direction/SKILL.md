@@ -19,3 +19,7 @@ Sketch two materially different reading paths internally. For example, lead a st
 - Design phone reading order before adding overlap or animation. Keep actual text selectable and reachable with media unavailable.
 
 For an implementation request, build the leading composition in the existing stack and carry its visual decisions through all requested sections. Check both widths with the real longest title, no images and reduced motion. For a concept request, deliver layout descriptions, asset needs and one explicit mobile adaptation per section.
+
+## Regression exercise
+
+Crop the composition to 360px, hide the dominant media and read only the surviving heading and action. If the offer disappears, restore a concrete noun or service in the copy.
